@@ -1,0 +1,8 @@
+{
+  "scope": "按 Unicode 16 扩展字素规则分割 UTF-8，输出每个字素起点的字节偏移。",
+  "domain": "对 CR、LF、ASCII、组合音标的 16 种有序配对核对边界。",
+  "mutant": [
+    "    if a == 1 && b == 2 { return false; }",
+    "    if a == 1 && b == 1 { return false; }"
+  ]
+}
