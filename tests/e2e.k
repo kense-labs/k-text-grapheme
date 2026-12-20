@@ -12,5 +12,6 @@ fn main() {
     print("Grapheme cases ", cases); assert(cases > 1000);
 
     var a: i64[>..] = []; assert(text_grapheme::boundaries("é🇨🇳👩‍💻", a) == -1 && a.len == 3 && a[1] == 3 && a[2] == 11);
+    assert(text_grapheme::boundaries("\xff", a) == 0);
     print("E2E OK");
 }
