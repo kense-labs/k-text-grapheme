@@ -1,9 +1,17 @@
 // Unicode 16.0.0. Data only from https://www.unicode.org/Public/16.0.0/ucd/
 namespace data;
-fn lookup(rows: const i64[:], cp: i64) -> i64 {
+inline fn lookup(rows: const i64[:], cp: i64) -> i64 {
     var lo = 0; var hi = rows.len / 3;
-    while lo < hi { let mid = lo + (hi - lo) / 2; let i = mid * 3;
-        if cp < rows[i] { hi = mid; } else if cp > rows[i + 1] { lo = mid + 1; } else { return rows[i + 2]; } }
+    while lo < hi {
+        let mid = lo + ((hi - lo) >> 1);
+        let i = mid * 3; let i3 = i + 3;
+        if i >= 0 && i <= i3 && i3 <= rows.len {
+            let s = rows[i..i3];
+            if s.len == 3 {
+                if cp < s[0] { hi = mid; } else if cp > s[1] { lo = mid + 1; } else { return s[2]; }
+            }
+        }
+    }
     return 0;
 }
 let GCB: i64[4128] = [
