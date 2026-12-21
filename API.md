@@ -3,8 +3,13 @@
 建议导入名为 `text_grapheme`。以下为讨论用伪签名，未承诺 K ABI。
 
 ```text
-next_grapheme(input, options) -> Result
-grapheme_diagnostic(error) -> Diagnostic
+boundaries(input, out) -> i64
+count(input) -> i64
+is_boundary(input, byte_idx) -> bool
+next_boundary(input, byte_idx) -> i64
+nth_grapheme(input, n) -> const u8[:]
+valid(input) -> bool
+invalid_offset(input) -> i64
 ```
 
 | 契约 | 含义 |

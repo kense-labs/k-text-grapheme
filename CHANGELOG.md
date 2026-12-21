@@ -2,6 +2,12 @@
 
 All notable changes to `k-text-grapheme` follow [SemVer 2.0.0](https://semver.org/) and the K ecosystem versioning policy.
 
+## [0.3.0] - 2026-12-21
+
+### Added
+- Added `count`, `is_boundary`, `next_boundary`, and `nth_grapheme` to the public API.
+- Added inline ASCII fast paths for `gcb`, `incb`, and `ep` lookups.
+
 ## [0.2.2] - 2026-12-21
 
 ### Performance & Verification
